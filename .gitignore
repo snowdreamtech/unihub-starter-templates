@@ -1,8 +1,12 @@
 node_modules/
 package-lock.json
 *.uni
+*.tsbuildinfo
+.vite/
 dist/
 bin/
+*.test
+*.out
 /vue-tailwind/web/
 /vue-tailwind-bridge/web/
 /plugin-vue/web/

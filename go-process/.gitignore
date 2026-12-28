@@ -1,0 +1,5 @@
+bin/
+*.uni
+*.test
+*.out
+.DS_Store
