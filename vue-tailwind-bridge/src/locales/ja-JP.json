@@ -1,0 +1,15 @@
+{
+  "title": "UniHub Vue ブリッジアプリ",
+  "themeLabel": "テーマ",
+  "themeDark": "ダーク",
+  "themeLight": "ライト",
+  "localeLabel": "言語",
+  "readyDesc": "準備完了：UniHub テーマトークン、OS ダイアログ、VFS ファイルピッカーに対応。",
+  "btnToast": "トースト通知",
+  "btnConfirm": "確認ダイアログ",
+  "btnFilePicker": "ファイル選択",
+  "toastHello": "Vue ブリッジアプリからの挨拶！",
+  "confirmPrompt": "この操作を続行しますか？",
+  "confirmedMsg": "確認結果: {value}",
+  "pickedMsg": "選択されたファイル: {path}"
+}

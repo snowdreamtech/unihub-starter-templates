@@ -14,11 +14,41 @@ license = "MIT"
 name = "网站管理示例插件"
 description = "绑定宿主的 UniHub 插件模板"
 
-[host]
-app = "unihub.app.sites"
-min_version = ">=1.0.0"
-slots = ["settings_tab"]
+[metadata.i18n.zh-TW]
+name = "網站管理範例外掛"
+description = "綁定宿主的 UniHub 外掛範本"
 
+[metadata.i18n.ja-JP]
+name = "サイトデモプラグイン"
+description = "UniHub 用ホスト連携プラグインテンプレート"
+
+[metadata.i18n.ko-KR]
+name = "사이트 데모 플러그인"
+description = "UniHub용 호스트 바인딩 플러그인 템플릿"
+
+[metadata.i18n.de-DE]
+name = "Websites-Demo-Plugin"
+description = "Host-gebundene Plugin-Vorlage für UniHub"
+
+[metadata.i18n.es-ES]
+name = "Plugin Demo de Sitios"
+description = "Plantilla de plugin vinculada al host para UniHub"
+
+[metadata.i18n.fr-FR]
+name = "Plugin Démo Sites"
+description = "Modèle de plugin lié à l'hôte pour UniHub"
+
+[metadata.i18n.it-IT]
+name = "Plugin Demo Siti"
+description = "Modello di plugin associato all'host per UniHub"
+
+[metadata.i18n.pt-BR]
+name = "Plugin Demo de Sites"
+description = "Modelo de plugin vinculado ao host para UniHub"
+
+[metadata.i18n.ru-RU]
+name = "Демо-плагин Сайтов"
+description = "Шаблон плагина UniHub, привязанный к хосту"
 [engines]
 unihub = ">=1.0.0"
 

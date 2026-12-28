@@ -1,0 +1,15 @@
+{
+  "title": "Application Vue Bridge UniHub",
+  "themeLabel": "Thème",
+  "themeDark": "Sombre",
+  "themeLight": "Clair",
+  "localeLabel": "Langue",
+  "readyDesc": "Prêt pour les jetons de thème UniHub, les dialogues système et le sélecteur de fichiers VFS.",
+  "btnToast": "Notification",
+  "btnConfirm": "Confirmer",
+  "btnFilePicker": "Sélecteur de fichiers",
+  "toastHello": "Bonjour depuis l'application Vue Bridge !",
+  "confirmPrompt": "Voulez-vous poursuivre cette action ?",
+  "confirmedMsg": "Confirmé : {value}",
+  "pickedMsg": "Sélectionné : {path}"
+}

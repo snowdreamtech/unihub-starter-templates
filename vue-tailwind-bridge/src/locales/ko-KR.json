@@ -1,0 +1,15 @@
+{
+  "title": "UniHub Vue 브리지 앱",
+  "themeLabel": "테마",
+  "themeDark": "다크",
+  "themeLight": "라이트",
+  "localeLabel": "언어",
+  "readyDesc": "준비 완료: UniHub 테마 토큰, OS 대화 상자 및 VFS 파일 선택기를 지원합니다.",
+  "btnToast": "알림 보내기",
+  "btnConfirm": "확인 대화 상자",
+  "btnFilePicker": "파일 선택기",
+  "toastHello": "Vue 브리지 앱에서 인사드립니다!",
+  "confirmPrompt": "이 작업을 계속하시겠습니까?",
+  "confirmedMsg": "확인됨: {value}",
+  "pickedMsg": "선택된 파일: {path}"
+}

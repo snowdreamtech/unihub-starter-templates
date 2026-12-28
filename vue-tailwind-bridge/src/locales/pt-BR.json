@@ -1,0 +1,15 @@
+{
+  "title": "App Vue Bridge UniHub",
+  "themeLabel": "Tema",
+  "themeDark": "Escuro",
+  "themeLight": "Claro",
+  "localeLabel": "Idioma",
+  "readyDesc": "Pronto para tokens de tema do UniHub, diálogos do sistema e seletor de arquivos VFS.",
+  "btnToast": "Notificação",
+  "btnConfirm": "Confirmar",
+  "btnFilePicker": "Seletor de arquivos",
+  "toastHello": "Olá do App Vue Bridge!",
+  "confirmPrompt": "Continuar com esta ação?",
+  "confirmedMsg": "Confirmado: {value}",
+  "pickedMsg": "Selecionado: {path}"
+}

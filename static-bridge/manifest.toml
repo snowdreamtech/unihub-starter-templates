@@ -14,6 +14,41 @@ license = "MIT"
 name = "静态桥接示例应用"
 description = "零构建 HTML5 与 bridge.js 集成的 UniHub 原生风格应用"
 
+[metadata.i18n.zh-TW]
+name = "靜態橋接範例應用"
+description = "零建置 HTML5 與 bridge.js 整合的 UniHub 原生風格應用"
+
+[metadata.i18n.ja-JP]
+name = "静的ブリッジアプリ"
+description = "UniHub Bridge と統合されたゼロビルド HTML5 .uni アプリ"
+
+[metadata.i18n.ko-KR]
+name = "정적 브리지 앱"
+description = "UniHub Bridge가 통합된 무빌드 HTML5 .uni 앱"
+
+[metadata.i18n.de-DE]
+name = "Statische Bridge-App"
+description = "Zero-Build-HTML5-.uni-App mit UniHub Bridge"
+
+[metadata.i18n.es-ES]
+name = "App Puente Estática"
+description = "Aplicación HTML5 .uni sin compilación integrada con UniHub Bridge"
+
+[metadata.i18n.fr-FR]
+name = "App Pont Statique"
+description = "Application HTML5 .uni sans compilation intégrée à UniHub Bridge"
+
+[metadata.i18n.it-IT]
+name = "App Bridge Statica"
+description = "App HTML5 .uni senza build integrata con UniHub Bridge"
+
+[metadata.i18n.pt-BR]
+name = "App Bridge Estático"
+description = "App HTML5 .uni sem build integrado ao UniHub Bridge"
+
+[metadata.i18n.ru-RU]
+name = "Статическое Bridge-приложение"
+description = "HTML5 .uni приложение без сборки с интеграцией UniHub Bridge"
 [engines]
 unihub = ">=1.0.0"
 

@@ -1,0 +1,15 @@
+{
+  "title": "UniHub Vue 橋接範例應用",
+  "themeLabel": "主題",
+  "themeDark": "深色",
+  "themeLight": "淺色",
+  "localeLabel": "語言",
+  "readyDesc": "已就緒：支援 UniHub 主題變數、系統彈窗與 VFS 檔案選擇器。",
+  "btnToast": "發送通知",
+  "btnConfirm": "確認彈窗",
+  "btnFilePicker": "檔案選擇器",
+  "toastHello": "來自 Vue 橋接範例應用的問候！",
+  "confirmPrompt": "確定要執行此操作嗎？",
+  "confirmedMsg": "使用者選擇：{value}",
+  "pickedMsg": "已選擇檔案：{path}"
+}

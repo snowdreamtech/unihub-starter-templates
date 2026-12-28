@@ -14,6 +14,41 @@ license = "MIT"
 name = "Vue 桥接示例应用"
 description = "基于 Vue 3 + TypeScript + Vite + Tailwind CSS v3 与 bridge.js 的 UniHub 原生风格应用"
 
+[metadata.i18n.zh-TW]
+name = "Vue 橋接範例應用"
+description = "基於 Vue 3 + TypeScript + Vite + Tailwind CSS v3 與 bridge.js 的 UniHub 原生風格應用"
+
+[metadata.i18n.ja-JP]
+name = "Vue ブリッジアプリ"
+description = "Vue 3 + TypeScript + Vite + Tailwind CSS v3 と bridge.js を備えた UniHub アプリ"
+
+[metadata.i18n.ko-KR]
+name = "Vue 브리지 앱"
+description = "Vue 3 + TypeScript + Vite + Tailwind CSS v3 및 bridge.js 기반 UniHub 앱"
+
+[metadata.i18n.de-DE]
+name = "Vue-Bridge-App"
+description = "UniHub-native Vue 3 + TypeScript + Vite + Tailwind CSS v3 App mit bridge.js"
+
+[metadata.i18n.es-ES]
+name = "App Vue Bridge"
+description = "Aplicación UniHub con Vue 3 + TypeScript + Vite + Tailwind CSS v3 y bridge.js"
+
+[metadata.i18n.fr-FR]
+name = "App Vue Bridge"
+description = "Application UniHub Vue 3 + TypeScript + Vite + Tailwind CSS v3 avec bridge.js"
+
+[metadata.i18n.it-IT]
+name = "App Vue Bridge"
+description = "App UniHub Vue 3 + TypeScript + Vite + Tailwind CSS v3 con bridge.js"
+
+[metadata.i18n.pt-BR]
+name = "App Vue Bridge"
+description = "App UniHub Vue 3 + TypeScript + Vite + Tailwind CSS v3 com bridge.js"
+
+[metadata.i18n.ru-RU]
+name = "Приложение Vue Bridge"
+description = "Приложение UniHub на Vue 3 + TypeScript + Vite + Tailwind CSS v3 и bridge.js"
 [engines]
 unihub = ">=1.0.0"
 
