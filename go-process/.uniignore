@@ -1,0 +1,7 @@
+.git/
+.env
+.env.*
+main.go
+go.mod
+go.sum
+*.uni

@@ -1,0 +1,13 @@
+.git/
+.env
+.env.*
+node_modules/
+src/
+index.html
+package.json
+package-lock.json
+tsconfig.json
+vite.config.ts
+tailwind.config.js
+postcss.config.js
+*.uni

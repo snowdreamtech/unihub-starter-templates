@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg-primary: var(--unihub-theme-bg, transparent);
+  --bg-surface: var(--unihub-theme-surface, var(--unihub-theme-card, transparent));
+  --bg-card: var(--unihub-theme-card, var(--unihub-theme-surface, transparent));
+  --bg-subtle: var(--unihub-theme-surface, transparent);
+  --border-color: var(--unihub-theme-border, #e2e8f0);
+  --text-primary: var(--unihub-theme-text, #0f172a);
+  --text-muted: var(--unihub-theme-muted, #64748b);
+  --accent: var(--unihub-theme-accent, #0284c7);
+  --accent-light: var(--unihub-theme-accent-light, #e0f2fe);
+}
+
+[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+  --bg-primary: var(--unihub-theme-bg, transparent);
+  --bg-surface: var(--unihub-theme-surface, var(--unihub-theme-card, transparent));
+  --bg-card: var(--unihub-theme-card, var(--unihub-theme-surface, transparent));
+  --bg-subtle: var(--unihub-theme-surface, transparent);
+  --border-color: var(--unihub-theme-border, #1f2937);
+  --text-primary: var(--unihub-theme-text, #f8fafc);
+  --text-muted: var(--unihub-theme-muted, #94a3b8);
+  --accent: var(--unihub-theme-accent, #38bdf8);
+  --accent-light: var(--unihub-theme-accent-light, rgba(56, 189, 248, 0.1));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text-muted) 30%, transparent);
+  border-radius: 9999px;
+}

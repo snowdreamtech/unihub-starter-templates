@@ -1,0 +1,61 @@
+{
+  "version": "1.0",
+  "templates": [
+    {
+      "id": "static-html",
+      "path": "static-html",
+      "type": "app",
+      "runtime": "static",
+      "with_bridge": false,
+      "description": "Zero-dependency standalone HTML/CSS/JS .uni app"
+    },
+    {
+      "id": "static-bridge",
+      "path": "static-bridge",
+      "type": "app",
+      "runtime": "static",
+      "with_bridge": true,
+      "description": "Zero-build HTML/CSS/JS .uni app with bridge.js and theme sync"
+    },
+    {
+      "id": "vue-tailwind",
+      "path": "vue-tailwind",
+      "type": "app",
+      "runtime": "static",
+      "with_bridge": false,
+      "description": "Standalone Vue 3 + TypeScript + Vite + Tailwind CSS v3 .uni app"
+    },
+    {
+      "id": "vue-tailwind-bridge",
+      "path": "vue-tailwind-bridge",
+      "type": "app",
+      "runtime": "static",
+      "with_bridge": true,
+      "description": "UniHub-native Vue 3 + TypeScript + Vite + Tailwind CSS v3 app with bridge.js"
+    },
+    {
+      "id": "go-process",
+      "path": "go-process",
+      "type": "app",
+      "runtime": "process",
+      "with_bridge": false,
+      "description": "Go HTTP service backend packaged as a single-platform .uni app"
+    },
+    {
+      "id": "container-compose",
+      "path": "container-compose",
+      "type": "app",
+      "runtime": "container",
+      "with_bridge": false,
+      "description": "Docker/Podman Compose .uni application template"
+    },
+    {
+      "id": "plugin-vue",
+      "path": "plugin-vue",
+      "type": "plugin",
+      "runtime": "static",
+      "with_bridge": true,
+      "description": "Host-bound Vue 3 + Tailwind CSS v3 plugin template with bridge.js"
+    }
+  ]
+}

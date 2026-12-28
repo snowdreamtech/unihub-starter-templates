@@ -1,0 +1,31 @@
+spec_version = "1.0"
+
+[metadata]
+id = "com.example.sites.plugin.demo"
+type = "plugin"
+name = "Sites Demo Plugin"
+version = "1.0.0"
+description = "Host-bound plugin template for UniHub"
+category = "system"
+author = "Example Developer"
+license = "MIT"
+
+[host]
+app = "unihub.app.sites"
+min_version = ">=1.0.0"
+slots = ["settings_tab"]
+
+[engines]
+unihub = ">=1.0.0"
+
+[permissions]
+required = []
+optional = ["notify:send"]
+
+[lifecycle]
+mode = "foreground"
+close_action = "destroy"
+autostart = false
+
+[runtime]
+type = "static"

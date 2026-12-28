@@ -1,0 +1,25 @@
+spec_version = "1.0"
+
+[metadata]
+id = "com.example.vue-tailwind"
+type = "app"
+name = "Vue Tailwind App"
+version = "1.0.0"
+description = "Standalone Vue 3 + TypeScript + Vite + Tailwind CSS v3 .uni app"
+category = "utilities"
+author = "Example Developer"
+license = "MIT"
+
+[engines]
+unihub = ">=1.0.0"
+
+[permissions]
+required = []
+
+[lifecycle]
+mode = "foreground"
+close_action = "destroy"
+autostart = false
+
+[runtime]
+type = "static"

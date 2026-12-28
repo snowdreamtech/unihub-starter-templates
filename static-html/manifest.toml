@@ -1,0 +1,25 @@
+spec_version = "1.0"
+
+[metadata]
+id = "com.example.static-html"
+type = "app"
+name = "Static HTML App"
+version = "1.0.0"
+description = "Standalone zero-dependency HTML5 .uni app"
+category = "utilities"
+author = "Example Developer"
+license = "MIT"
+
+[engines]
+unihub = ">=1.0.0"
+
+[permissions]
+required = []
+
+[lifecycle]
+mode = "foreground"
+close_action = "destroy"
+autostart = false
+
+[runtime]
+type = "static"

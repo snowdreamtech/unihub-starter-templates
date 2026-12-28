@@ -1,0 +1,40 @@
+spec_version = "1.0"
+
+[metadata]
+id = "com.example.go-process"
+type = "app"
+name = "Go Process Service"
+version = "1.0.0"
+description = "Compiled Go HTTP service packaged as a .uni process app"
+category = "utilities"
+author = "Example Developer"
+license = "MIT"
+
+[engines]
+unihub = ">=1.0.0"
+
+[database]
+mode = "none"
+
+[permissions]
+required = []
+
+[lifecycle]
+mode = "service"
+close_action = "hide"
+autostart = false
+
+[runtime]
+type = "process"
+platforms = ["linux/amd64"]
+main = "bin/app"
+args = ["--port", "{{PORT}}"]
+port_env = "PORT"
+data_dir_env = "UNIHUB_DATA_DIR"
+strip_prefix = true
+health_path = "/healthz"
+startup_timeout_sec = 15
+stop_timeout_sec = 10
+
+[runtime.env]
+APP_SECRET = "{{RANDOM_HEX_32}}"

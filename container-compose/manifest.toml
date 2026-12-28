@@ -1,0 +1,35 @@
+spec_version = "1.0"
+
+[metadata]
+id = "com.example.container-app"
+type = "app"
+name = "Container Compose App"
+version = "1.0.0"
+description = "Docker/Podman Compose application packaged as .uni"
+category = "utilities"
+author = "Example Developer"
+license = "MIT"
+
+[engines]
+unihub = ">=1.0.0"
+
+[permissions]
+required = []
+
+[lifecycle]
+mode = "service"
+close_action = "hide"
+autostart = false
+
+[runtime]
+type = "container"
+service = "web"
+port = 80
+strip_prefix = true
+health_path = "/"
+startup_timeout_sec = 30
+stop_timeout_sec = 15
+
+[runtime.resources]
+memory_mb = 256
+cpus = 0.5

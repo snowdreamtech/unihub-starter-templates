@@ -1,0 +1,8 @@
+services:
+  web:
+    image: nginx:1.27-alpine
+    volumes:
+      - app_data:/usr/share/nginx/html
+
+volumes:
+  app_data:

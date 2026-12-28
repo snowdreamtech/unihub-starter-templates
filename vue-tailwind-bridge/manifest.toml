@@ -1,0 +1,25 @@
+spec_version = "1.0"
+
+[metadata]
+id = "com.example.vue-tailwind-bridge"
+type = "app"
+name = "Vue Bridge App"
+version = "1.0.0"
+description = "UniHub-native Vue 3 + TypeScript + Vite + Tailwind CSS v3 app with bridge.js"
+category = "utilities"
+author = "Example Developer"
+license = "MIT"
+
+[engines]
+unihub = ">=1.0.0"
+
+[permissions]
+required = []
+
+[lifecycle]
+mode = "foreground"
+close_action = "destroy"
+autostart = false
+
+[runtime]
+type = "static"

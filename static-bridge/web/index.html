@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Static Bridge App</title>
+    <script>
+      (function () {
+        var p = new URLSearchParams(window.location.search);
+        var t = p.get("theme");
+        if (!t) {
+          try {
+            t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          } catch (e) {
+            t = "light";
+          }
+        }
+        document.documentElement.setAttribute("data-theme", t);
+        document.documentElement.classList.toggle("dark", t === "dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="./unihub-theme.css" />
+    <script src="/static/bridge.js"></script>
+  </head>
+  <body>
+    <div class="card">
+      <h2 style="margin-top: 0">Static Bridge App</h2>
+      <p id="status" style="color: var(--text-muted)">Syncing with UniHub host...</p>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap">
+        <button class="btn btn-primary" id="btn-toast">Toast</button>
+        <button class="btn" id="btn-confirm">Confirm</button>
+        <button class="btn" id="btn-picker">File Picker</button>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var statusEl = document.getElementById("status");
+        function renderState(theme, locale) {
+          statusEl.textContent = "Theme: " + (theme || "light") + " | Locale: " + (locale || "en-US");
+        }
+        if (window.UniHubBridge) {
+          window.UniHubBridge.initPlugin(function (initData) {
+            renderState(initData && initData.theme, initData && initData.locale);
+          });
+          window.UniHubBridge.on("theme_change", function (theme) {
+            renderState(theme, window.UniHubBridge.getLocale());
+          });
+          window.UniHubBridge.on("locale_change", function (locale) {
+            renderState(window.UniHubBridge.getTheme(), locale);
+          });
+        }
+        document.getElementById("btn-toast").onclick = function () {
+          if (window.UniHubBridge) window.UniHubBridge.toast("success", "Hello from Static Bridge App");
+        };
+        document.getElementById("btn-confirm").onclick = async function () {
+          if (window.UniHubBridge) {
+            var ok = await window.UniHubBridge.confirm("Proceed with action?");
+            window.UniHubBridge.toast("info", "Confirmed: " + ok);
+          }
+        };
+        document.getElementById("btn-picker").onclick = async function () {
+          if (window.UniHubBridge) {
+            var res = await window.UniHubBridge.openFilePicker({ multiple: false });
+            if (!res.canceled && res.paths.length > 0) {
+              window.UniHubBridge.toast("info", "Picked: " + res.paths[0]);
+            }
+          }
+        };
+      })();
+    </script>
+  </body>
+</html>

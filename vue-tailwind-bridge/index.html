@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UniHub Vue Bridge App</title>
+    <script>
+      (function () {
+        var p = new URLSearchParams(window.location.search);
+        var t = p.get("theme");
+        if (!t) {
+          try {
+            t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          } catch (e) {
+            t = "light";
+          }
+        }
+        document.documentElement.setAttribute("data-theme", t);
+        document.documentElement.classList.toggle("dark", t === "dark");
+      })();
+    </script>
+    <script src="/static/bridge.js"></script>
+  </head>
+  <body class="min-h-screen w-screen overflow-x-hidden m-0 p-0">
+    <div id="app" class="min-h-screen w-full"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

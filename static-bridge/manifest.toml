@@ -1,0 +1,25 @@
+spec_version = "1.0"
+
+[metadata]
+id = "com.example.static-bridge"
+type = "app"
+name = "Static Bridge App"
+version = "1.0.0"
+description = "Zero-build HTML5 .uni app integrated with UniHub Bridge"
+category = "utilities"
+author = "Example Developer"
+license = "MIT"
+
+[engines]
+unihub = ">=1.0.0"
+
+[permissions]
+required = []
+
+[lifecycle]
+mode = "foreground"
+close_action = "destroy"
+autostart = false
+
+[runtime]
+type = "static"
