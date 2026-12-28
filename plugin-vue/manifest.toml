@@ -10,6 +10,10 @@ category = "system"
 author = "Example Developer"
 license = "MIT"
 
+[metadata.i18n.zh-CN]
+name = "网站管理示例插件"
+description = "绑定宿主的 UniHub 插件模板"
+
 [host]
 app = "unihub.app.sites"
 min_version = ">=1.0.0"

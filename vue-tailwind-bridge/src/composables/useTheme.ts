@@ -1,7 +1,17 @@
 import { ref } from "vue";
 
+function detectInitialLocale(): string {
+  try {
+    const p = new URLSearchParams(window.location.search).get("locale");
+    if (p) return p;
+  } catch {
+    // ignore
+  }
+  return document.documentElement.lang || "en-US";
+}
+
 const isDark = ref(document.documentElement.classList.contains("dark"));
-const locale = ref(document.documentElement.lang || "en-US");
+const locale = ref(detectInitialLocale());
 let initialized = false;
 
 function applyDomTheme(theme: "light" | "dark") {

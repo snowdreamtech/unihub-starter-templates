@@ -12,9 +12,9 @@
           ★
         </div>
         <div>
-          <h1 class="text-base sm:text-lg font-bold tracking-tight">UniHub Vue Bridge App</h1>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight">{{ t("title") }}</h1>
           <p class="text-xs" :style="{ color: 'var(--text-muted)' }">
-            Theme: {{ isDark ? "dark" : "light" }} · Locale: {{ locale }}
+            {{ t("themeLabel") }}: {{ isDark ? t("themeDark") : t("themeLight") }} · {{ t("localeLabel") }}: {{ locale }}
           </p>
         </div>
       </div>
@@ -25,7 +25,7 @@
       :style="{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }"
     >
       <p class="text-xs" :style="{ color: 'var(--text-muted)' }">
-        Ready for UniHub theme tokens, OS dialogs, and VFS file picker.
+        {{ t("readyDesc") }}
       </p>
       <div class="flex flex-wrap gap-2">
         <button
@@ -34,7 +34,7 @@
           :style="{ backgroundColor: 'var(--accent)' }"
           @click="sendToast"
         >
-          Toast
+          {{ t("btnToast") }}
         </button>
         <button
           type="button"
@@ -42,7 +42,7 @@
           :style="{ borderColor: 'var(--border-color)' }"
           @click="askConfirm"
         >
-          Confirm
+          {{ t("btnConfirm") }}
         </button>
         <button
           type="button"
@@ -50,7 +50,7 @@
           :style="{ borderColor: 'var(--border-color)' }"
           @click="pickFile"
         >
-          File Picker
+          {{ t("btnFilePicker") }}
         </button>
       </div>
     </section>
@@ -59,22 +59,24 @@
 
 <script setup lang="ts">
 import { useTheme } from "./composables/useTheme";
+import { useI18n } from "./composables/useI18n";
 
 const { isDark, locale } = useTheme();
+const { t } = useI18n();
 
 function sendToast() {
-  window.UniHubBridge?.toast("success", "Hello from Vue Bridge App!");
+  window.UniHubBridge?.toast("success", t("toastHello"));
 }
 
 async function askConfirm() {
-  const ok = await window.UniHubBridge?.confirm("Proceed with this action?");
-  window.UniHubBridge?.toast("info", `Confirmed: ${Boolean(ok)}`);
+  const ok = await window.UniHubBridge?.confirm(t("confirmPrompt"));
+  window.UniHubBridge?.toast("info", t("confirmedMsg", { value: String(Boolean(ok)) }));
 }
 
 async function pickFile() {
   const res = await window.UniHubBridge?.openFilePicker({ multiple: false });
   if (res && !res.canceled && res.paths.length > 0) {
-    window.UniHubBridge?.toast("info", `Picked: ${res.paths[0]}`);
+    window.UniHubBridge?.toast("info", t("pickedMsg", { path: res.paths[0] }));
   }
 }
 </script>

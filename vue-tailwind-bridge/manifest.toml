@@ -10,6 +10,10 @@ category = "utilities"
 author = "Example Developer"
 license = "MIT"
 
+[metadata.i18n.zh-CN]
+name = "Vue 桥接示例应用"
+description = "基于 Vue 3 + TypeScript + Vite + Tailwind CSS v3 与 bridge.js 的 UniHub 原生风格应用"
+
 [engines]
 unihub = ">=1.0.0"
 
