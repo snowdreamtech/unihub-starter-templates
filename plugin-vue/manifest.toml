@@ -52,6 +52,9 @@ description = "Шаблон плагина UniHub, привязанный к х�
 [engines]
 unihub = ">=1.0.0"
 
+[host]
+app = "unihub.app.sites"
+
 [permissions]
 required = []
 optional = ["notify:send"]
