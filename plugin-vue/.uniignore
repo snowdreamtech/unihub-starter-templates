@@ -9,3 +9,4 @@ package-lock.json
 tsconfig.json
 vite.config.ts
 *.uni
+README_zh-CN.md

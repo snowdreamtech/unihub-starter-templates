@@ -2,3 +2,4 @@
 .env
 .env.*
 *.uni
+README_zh-CN.md

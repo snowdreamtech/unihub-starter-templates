@@ -11,3 +11,4 @@ vite.config.ts
 tailwind.config.js
 postcss.config.js
 *.uni
+README_zh-CN.md

@@ -5,3 +5,4 @@ main.go
 go.mod
 go.sum
 *.uni
+README_zh-CN.md
