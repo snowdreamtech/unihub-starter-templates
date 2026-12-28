@@ -6,5 +6,5 @@ Containerized `.uni` template using pinned image tags (no `:latest`), named volu
 
 ```bash
 unihub pkg build .
-unihub pkg verify ./com.example.container-app-1.0.0-any.uni
+unihub pkg verify ./com.example.container-app-1.0.0-universal.uni
 ```

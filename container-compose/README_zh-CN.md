@@ -6,5 +6,5 @@ Docker/Podman Compose 容器应用模板：固定镜像版本标签（禁用 `:l
 
 ```bash
 unihub pkg build .
-unihub pkg verify ./com.example.container-app-1.0.0-any.uni
+unihub pkg verify ./com.example.container-app-1.0.0-universal.uni
 ```

@@ -8,5 +8,5 @@
 
 ```bash
 unihub pkg build .
-unihub pkg verify ./com.example.static-bridge-1.0.0-any.uni
+unihub pkg verify ./com.example.static-bridge-1.0.0-universal.uni
 ```
