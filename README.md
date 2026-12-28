@@ -1,3 +1,5 @@
+**English** | [简体中文](./README_zh-CN.md)
+
 # UniHub Starter Templates (`unihub-starter-templates`)
 
 Official `.uni` v1.0 starter templates for building UniHub WebOS apps, backend services, container stacks, and host plugins.

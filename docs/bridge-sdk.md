@@ -1,3 +1,5 @@
+**English** | [简体中文](./bridge-sdk.zh-CN.md)
+
 # UniHub Bridge SDK (`/static/bridge.js`) Reference
 
 `/static/bridge.js` is served directly by the UniHub host at `/static/bridge.js` (vanilla JS, zero dependencies). It communicates with the UniHub desktop shell via `window.parent.postMessage`, so it works cleanly inside restricted `<iframe sandbox="allow-scripts allow-forms">` without requiring `allow-same-origin`.
