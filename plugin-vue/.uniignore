@@ -3,7 +3,7 @@
 .env.*
 node_modules/
 src/
-index.html
+/index.html
 package.json
 package-lock.json
 tsconfig.json
