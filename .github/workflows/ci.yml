@@ -63,3 +63,28 @@ jobs:
           path: |
             artifacts/*.uni
             artifacts/checksums.txt
+
+  security-audit:
+    name: "🔒 Security Audit (Gitleaks & Zizmor)"
+    runs-on: ubuntu-latest
+    concurrency:
+      group: security-audit-${{ github.workflow }}-${{ github.ref }}
+      cancel-in-progress: true
+    permissions:
+      contents: read
+      security-events: write
+    timeout-minutes: 15
+    steps:
+      - name: "📂 Checkout Repository"
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: "🔑 Scan for Secrets (Gitleaks)"
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: "🛡️ Audit GitHub Workflows (Zizmor)"
+        uses: zizmorcore/zizmor-action@3aa7e2f1ad15075829ef5158ee06938ae12e1769 # v0.4.0
