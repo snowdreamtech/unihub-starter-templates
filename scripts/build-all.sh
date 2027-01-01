@@ -43,6 +43,7 @@ linux/arm64/app
 darwin/amd64/app
 darwin/arm64/app
 windows/amd64/app.exe
+windows/arm64/app.exe
 "
 
 STAGE_ROOT="$(mktemp -d)"
