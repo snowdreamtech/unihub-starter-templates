@@ -5,6 +5,6 @@
 Containerized `.uni` template using pinned image tags (no `:latest`), named volumes, and resource limits.
 
 ```bash
-unihub pkg build .
-unihub pkg verify ./com.example.container-app-1.0.0-universal.uni
+unipkg build .
+unipkg verify ./com.example.container-app-1.0.0-universal.uni
 ```

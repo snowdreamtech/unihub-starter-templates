@@ -7,5 +7,5 @@ Plugin template bound to `host.app = "unihub.app.sites"` (`slots = ["settings_ta
 ```bash
 npm install
 npm run build
-unihub pkg build .
+unipkg build .
 ```

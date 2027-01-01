@@ -27,8 +27,8 @@ cd my-unihub-app
 npm install && npm run build
 
 # 3. 打包为 .uni 软件包并离线自检
-unihub pkg build .
-unihub pkg verify ./com.example.*-1.0.0-*.uni
+unipkg build .
+unipkg verify ./com.example.*-1.0.0-*.uni
 ```
 
 ## `bridge.js` 特性与接入文档

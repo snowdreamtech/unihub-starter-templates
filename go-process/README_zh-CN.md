@@ -6,6 +6,6 @@
 
 ```bash
 go build -o bin/app .
-unihub pkg build .
-unihub pkg verify ./com.example.go-process-1.0.0-linux-amd64.uni
+unipkg build .
+unipkg verify ./com.example.go-process-1.0.0-linux-amd64.uni
 ```

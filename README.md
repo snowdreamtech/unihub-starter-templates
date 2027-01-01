@@ -19,7 +19,7 @@ Official `.uni` v1.0 starter templates for building UniHub WebOS apps, backend s
 ## Quick Start
 
 ```bash
-# 1. Copy a template (or use unihub pkg init --template once remote registry is configured)
+# 1. Copy a template (or use unipkg init --template once remote registry is configured)
 cp -r vue-tailwind-bridge my-unihub-app
 cd my-unihub-app
 
@@ -27,8 +27,8 @@ cd my-unihub-app
 npm install && npm run build
 
 # 3. Pack into a .uni archive and verify
-unihub pkg build .
-unihub pkg verify ./com.example.*-1.0.0-*.uni
+unipkg build .
+unipkg verify ./com.example.*-1.0.0-*.uni
 ```
 
 ## `bridge.js` Overview & Documentation

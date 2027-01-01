@@ -7,5 +7,5 @@
 ```bash
 npm install
 npm run build
-unihub pkg build .
+unipkg build .
 ```

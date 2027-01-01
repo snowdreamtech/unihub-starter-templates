@@ -14,5 +14,5 @@ See [../docs/bridge-sdk.md](../docs/bridge-sdk.md) for full `UniHubBridge` API u
 ```bash
 npm install
 npm run build
-unihub pkg build .
+unipkg build .
 ```

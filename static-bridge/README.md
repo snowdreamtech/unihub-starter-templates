@@ -7,6 +7,6 @@ Zero-build HTML/CSS/JS template pre-integrated with `/static/bridge.js` and UniH
 - Bridge SDK Reference: [../docs/bridge-sdk.md](../docs/bridge-sdk.md)
 
 ```bash
-unihub pkg build .
-unihub pkg verify ./com.example.static-bridge-1.0.0-universal.uni
+unipkg build .
+unipkg verify ./com.example.static-bridge-1.0.0-universal.uni
 ```

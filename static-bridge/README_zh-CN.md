@@ -7,6 +7,6 @@
 - Bridge SDK 文档：[../docs/bridge-sdk.zh-CN.md](../docs/bridge-sdk.zh-CN.md)
 
 ```bash
-unihub pkg build .
-unihub pkg verify ./com.example.static-bridge-1.0.0-universal.uni
+unipkg build .
+unipkg verify ./com.example.static-bridge-1.0.0-universal.uni
 ```

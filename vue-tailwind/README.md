@@ -7,5 +7,5 @@ Standalone Vue 3 + TypeScript + Vite + Tailwind CSS v3 starter pre-configured to
 ```bash
 npm install
 npm run build
-unihub pkg build .
+unipkg build .
 ```
