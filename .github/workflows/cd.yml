@@ -75,7 +75,10 @@ jobs:
           /tmp/gitleaks detect --source . --no-banner --redact
 
       - name: "🛡️ Audit GitHub Workflows (Zizmor)"
-        uses: zizmorcore/zizmor-action@3aa7e2f1ad15075829ef5158ee06938ae12e1769 # v0.4.0
+        shell: bash
+        run: |
+          curl -fsSL --retry 3 "https://github.com/zizmorcore/zizmor/releases/download/v1.32.0/zizmor-x86_64-unknown-linux-gnu.tar.gz" | tar -xz -C /tmp zizmor
+          /tmp/zizmor .github/workflows
 
   release-please:
     name: "🏷️ Release Please"
