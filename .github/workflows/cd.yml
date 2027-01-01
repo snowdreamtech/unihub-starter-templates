@@ -17,12 +17,49 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "1"
 
 jobs:
+  verify:
+    name: "🏁 Pre-flight Integrity Check"
+    runs-on: ubuntu-latest
+    concurrency:
+      group: verify-${{ github.workflow }}-${{ github.ref }}
+      cancel-in-progress: false
+    timeout-minutes: 30
+    steps:
+      - name: "📂 Checkout Repository"
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: "🟢 Setup Node.js"
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+
+      - name: "🐹 Setup Go"
+        uses: actions/setup-go@44694675825211faa026b3c33043df3e48a5fa00 # v6.0.0
+        with:
+          go-version: "1.24"
+
+      - name: "📦 Setup UniPkg"
+        uses: snowdreamtech/setup-unipkg@6c6b6129c4c974c261db84388a3dbce726e6d06b # v1.0.0
+        with:
+          unipkg-version: "0.5.0"
+          cache: "true"
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: "🔨 Verify .uni Starter Templates"
+        shell: bash
+        run: sh scripts/build-all.sh
+
   release-please:
     name: "🏷️ Release Please"
+    needs: [verify]
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
+    timeout-minutes: 15
     steps:
       - name: "🚀 Run Release Please"
         uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
