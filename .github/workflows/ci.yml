@@ -61,5 +61,5 @@ jobs:
         with:
           name: uni-starter-packages
           path: |
-            dist/*.uni
-            dist/checksums.txt
+            artifacts/*.uni
+            artifacts/checksums.txt

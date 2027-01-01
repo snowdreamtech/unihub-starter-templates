@@ -2,7 +2,7 @@
 # Copyright (c) 2026 SnowdreamTech. All rights reserved.
 # Licensed under the MIT License. See LICENSE file in the project root for full license information.
 #
-# Build, validate, package, and verify all UniHub starter templates into dist/*.uni.
+# Build, validate, package, and verify all UniHub starter templates into artifacts/*.uni.
 # Static and container templates produce a single universal .uni package;
 # the Go process template is cross-compiled for multiple target platforms.
 
@@ -10,7 +10,7 @@ set -eu
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
-DIST_DIR="${PROJECT_ROOT}/dist"
+DIST_DIR="${PROJECT_ROOT}/artifacts"
 
 rm -rf "${DIST_DIR}"
 mkdir -p "${DIST_DIR}"

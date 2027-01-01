@@ -4,6 +4,7 @@ package-lock.json
 *.tsbuildinfo
 .vite/
 dist/
+artifacts/
 bin/
 *.test
 *.out

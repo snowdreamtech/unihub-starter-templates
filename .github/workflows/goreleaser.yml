@@ -72,7 +72,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
-          subject-checksums: dist/checksums.txt
+          subject-checksums: artifacts/checksums.txt
 
       - name: "🧹 Cleanup on Failure (Rollback)"
         if: failure() && startsWith(github.ref, 'refs/tags/')
