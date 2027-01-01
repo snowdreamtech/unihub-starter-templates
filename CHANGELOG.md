@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/snowdreamtech/unihub-starter-templates/compare/v0.3.0...v0.3.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **ci:** verify .uni artifact instead of checksums.txt in gh attestation verify ([2852d49](https://github.com/snowdreamtech/unihub-starter-templates/commit/2852d497eb7a559c16b0dccd2bb2041569cabedf))
+
 ## [0.3.0](https://github.com/snowdreamtech/unihub-starter-templates/compare/v0.2.0...v0.3.0) (2027-01-01)
 
 
