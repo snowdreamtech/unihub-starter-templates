@@ -1,0 +1,63 @@
+# Copyright (c) 2026 SnowdreamTech. All rights reserved.
+# Licensed under the MIT License. See LICENSE file in the project root for full license information.
+
+---
+name: "🚀 Release (GoReleaser)"
+
+"on":
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "1"
+
+jobs:
+  goreleaser:
+    name: "📦 Build & Publish .uni Packages"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - name: "📂 Checkout Repository"
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: "🟢 Setup Node.js"
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+
+      - name: "🐹 Setup Go"
+        uses: actions/setup-go@44694675825211faa026b3c33043df3e48a5fa00 # v6.0.0
+        with:
+          go-version: "1.24"
+
+      - name: "📦 Setup UniPkg"
+        uses: snowdreamtech/setup-unipkg@6c6b6129c4c974c261db84388a3dbce726e6d06b # v1.0.0
+        with:
+          unipkg-version: "0.5.0"
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: "🔨 Build & Verify .uni Packages"
+        shell: bash
+        env:
+          UNIPKG_SIGN_KEY: ${{ secrets.UNIPKG_SIGN_KEY }}
+          UNIPKG_SIGN_PASSPHRASE: ${{ secrets.UNIPKG_SIGN_PASSPHRASE }}
+        run: sh scripts/build-all.sh
+
+      - name: "🚀 Publish Release via GoReleaser"
+        uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
+        with:
+          distribution: goreleaser
+          version: "~> v2"
+          args: ${{ startsWith(github.ref, 'refs/tags/') && 'release --clean' || 'release --snapshot --clean --skip=publish' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
