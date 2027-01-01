@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.3.0](https://github.com/snowdreamtech/unihub-starter-templates/compare/v0.2.0...v0.3.0) (2027-01-01)
+
+
+### Features
+
+* **ci:** add windows/arm64 build target for go-process ([dcc1ef2](https://github.com/snowdreamtech/unihub-starter-templates/commit/dcc1ef2ea4c81b50bbf25ea017a7cd2aa9362202))
+
+
+### Bug Fixes
+
+* **ci:** disable implicit cache in goreleaser.yml to pass zizmor ([b4d8379](https://github.com/snowdreamtech/unihub-starter-templates/commit/b4d83798ff8d3f7e6654cdbabfc4704f6f6a5057))
+* **ci:** use open-source gitleaks CLI v8.30.1 instead of gitleaks-action ([9bdbda0](https://github.com/snowdreamtech/unihub-starter-templates/commit/9bdbda04ab536ad14a667c0035cd0ab2b8e2935a))
+* **ci:** use zizmor CLI v1.32.0 directly instead of broken zizmor-action ([f4eee9d](https://github.com/snowdreamtech/unihub-starter-templates/commit/f4eee9da8568a6ead5a231adc7ba3a7c9dec89b8))
+
 ## [0.2.0](https://github.com/snowdreamtech/unihub-starter-templates/compare/v0.1.0...v0.2.0) (2027-01-01)
 
 
