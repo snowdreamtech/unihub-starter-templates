@@ -22,4 +22,6 @@ changelog:
 release:
   extra_files:
     - glob: "artifacts/*.uni"
+    - glob: "artifacts/*.sbom.json"
     - glob: "artifacts/checksums.txt"
+    - glob: "artifacts/checksums.txt.sigstore.json"

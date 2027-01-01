@@ -59,6 +59,30 @@ jobs:
           UNIPKG_SIGN_PASSPHRASE: ${{ secrets.UNIPKG_SIGN_PASSPHRASE }}
         run: sh scripts/build-all.sh
 
+      - name: "🔧 Install Syft (SBOM Generator)"
+        uses: anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+
+      - name: "📋 Generate SBOMs for .uni Packages"
+        shell: sh
+        run: |
+          for f in artifacts/*.uni; do
+            echo "Generating SBOM for ${f}..."
+            syft "${f}" -o "spdx-json=${f}.sbom.json"
+          done
+
+      - name: "🔧 Install Cosign (Keyless Signing)"
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - name: "🔏 Sign Checksums via Cosign (OIDC)"
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: sh
+        run: |
+          cosign sign-blob \
+            --bundle=artifacts/checksums.txt.sigstore.json \
+            artifacts/checksums.txt \
+            --yes
+
       - name: "🚀 Publish Release via GoReleaser"
         uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         with:
@@ -81,3 +105,48 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.WORKFLOW_SECRET || secrets.GITHUB_TOKEN }}
         run: |
           gh release delete "${GITHUB_REF_NAME}" --yes --cleanup-tag || true
+
+  verify:
+    name: "🔍 Verify Release Signature & Attestation"
+    runs-on: ubuntu-latest
+    needs: [goreleaser]
+    if: startsWith(github.ref, 'refs/tags/')
+    permissions:
+      contents: read
+      id-token: write
+    timeout-minutes: 15
+    steps:
+      - name: "🔧 Install Cosign"
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - name: "📥 Download Release Assets"
+        env:
+          GH_TOKEN: ${{ secrets.WORKFLOW_SECRET || secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release download "${TAG}" \
+            --repo "${{ github.repository }}" \
+            --pattern '*.uni' \
+            --pattern 'checksums.txt' \
+            --pattern 'checksums.txt.sigstore.json'
+
+      - name: "✅ Verify Checksums"
+        run: shasum -a 256 --check checksums.txt
+
+      - name: "🔒 Verify Cosign Signature"
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          cosign verify-blob \
+            --certificate-identity "https://github.com/${{ github.repository }}/.github/workflows/goreleaser.yml@refs/tags/${TAG}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            --bundle checksums.txt.sigstore.json \
+            checksums.txt
+
+      - name: "🛡️ Verify SLSA Attestation"
+        env:
+          GH_TOKEN: ${{ secrets.WORKFLOW_SECRET || secrets.GITHUB_TOKEN }}
+        run: |
+          gh attestation verify checksums.txt \
+            --repo "${{ github.repository }}" \
+            --signer-repo "${{ github.repository }}"
